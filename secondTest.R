@@ -1,7 +1,7 @@
 library(tidyverse) # Imports tidyverse package
 
 data() # Lists predefined datasets
-View(mpg) # Shows table-format of dataset
+head(mpg) # Shows table-format of dataset
 ?mpg # Information on dataset
 
 glimpse(mpg) # Prints overview of dataset
@@ -12,7 +12,7 @@ View(mpg_efficient) # View newly filtered dataset
 
 # Filter example
 mpg_ford <- filter(mpg, manufacturer == "ford")
-View(mpg_ford)
+head(mpg_ford)
 
 # mutate creates new column with specified formula
 mpg_metric <- mutate(mpg, cty_metric = 0.425144*cty)
@@ -25,16 +25,18 @@ mpg_metric <- mpg %>%
 # groups dataset by a specified feature
 mpg_class_mean <- mpg %>% 
                     group_by(class) %>% 
-                      summarise(mean(cty), # Reduces columns and data to summary features
-                                median(cty))
-View(mpg_class_mean)
+                      summarise(
+                        mean_cty = mean(cty), # Reduces columns and data to summary features
+                        median_cty = median(cty),
+                        )
+head(mpg_class_mean)
 
 # Data visualization with ggplot2
 ggplot(mpg, aes(x = cty)) + # aes: variables used in plot
-  geom_histogram() + # Specifies type of plot
+  geom_histogram(bins = 20) + # Specifies type of plot
   labs(x = "City mileage") # Change axis label
 
-# ggplot using %>% syntax
+# ggplot using pipe operator
 mpg %>% 
   ggplot(aes(x = cty,
              y = hwy,
